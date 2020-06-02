@@ -9,8 +9,10 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 * Filewatcher plug-in dependency:
   * As a runtime library dependency in the lib folder:
     `dev/src/main/java/org.eclipse.codewind.intellij/lib`
+  * See `dev/build.gradle` to see how the file watcher jars get copied over
 * Like Eclipse, there is a plugin.xml where you can add extensions and dependencies.
   * `dev/src/main/resources/META-INF/plugin.xml`
+  * See [Plugin Dependency Compatibility](https://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html)
 * Test plug-in:
   * No tests yet
 
