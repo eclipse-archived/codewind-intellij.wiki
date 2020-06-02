@@ -110,9 +110,12 @@ These actions are supported outside of the Codewind view:
 # Other UI components
 - No Drag and drop a project from one connection to another at this time
 - Double-click actions on elements in the Explorer view to install or start local Codewind, connect a disconnected remote connection, or open an application in the browser.
+
 **Dialogs and wizards**
 - Dialogs and wizards are included for managing template sources, managing image registries, and more.
   * Note any new 'simple' dialogs (not wizard dialogs) that require the basic OK and Cancel buttons, and a help button should extend `AbstractCodewindDialogWrapper`.  See [Issue 2996](https://github.com/eclipse/codewind/issues/2996) for more details.
+  * New Project wizard - see package `dev/src/main/java/org.eclipse.codewind.intellij/ui/module`
+  * Other wizards (`AddExistingProjectWizard`, `ManageImageRegistryWizard`, etc. - see package `dev/src/main/java/org.eclipse.codewind.intellij/ui/wizard`
 - No context sensitive help (like Eclipse) at this time
 - Tooltips should be added
 - **Reminder:** For all IntelliJ dialogs and wizards, do not make any changes until the user finishes the dialog or wizard.
