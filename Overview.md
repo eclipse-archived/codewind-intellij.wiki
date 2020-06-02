@@ -51,7 +51,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 * **RemoteIntellijApplication** contains IntelliJ specific function that is modified as needed for remote applications. (TBD for [Issue 2821 - Remote Debug Support](https://github.com/eclipse/codewind/issues/2821))
 
 # Codewind Tool Window
-The main component of the UI is the Codewind
+The main component of the UI is the Codewind tool window or view
 - This view displays the connections and projects along with their current status.
 - All of the actions are available from this view for the root (create a new connection, etc.), the connections (create project, manage template sources, etc.), and the projects (open the monitors, build, etc.).
 - See the **CodewindToolWindow**, **CodewindTreeNodeCellRenderer**, and **CodewindTreeModel** classes.
