@@ -56,6 +56,7 @@ These actions are supported outside of the Codewind view:
 
 # Welcome page
 - There is no welcome page at this time.
+- However, when a project is created in Codewind, if there is a readme.md file, IntelliJ will open it automatically.
 
 # Project Overview Tool Window View
 - The Codewind view has limited space. The Project Overview page is provided so users can see all of the relevant information about your project.
