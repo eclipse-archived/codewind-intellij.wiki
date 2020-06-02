@@ -36,7 +36,7 @@ The main component of the UI is the Codewind
 - All of the actions are available from this view for the root (create a new connection, etc.), the connections (create project, manage template sources, etc.), and the projects (open the monitors, build, etc.).
 - See the **CodewindToolWindow**, **CodewindTreeNodeCellRenderer**, and **CodewindTreeModel** classes.
 
-# View actions
+# View context actions
 - All `AnAction` actions are added to the view dynamically via a mouse listener on the Tree.  See **CodewindToolWindow**.
 - Actions can be greyed out by implementing the `update` method in the AnAction
 - If an action is supported for a particular object, but it is not currently available, it is greyed out 
@@ -44,12 +44,9 @@ and disabled. For example, the Attach Debugger action is disabled if a debugger 
 - **Important:** Because the actions are added dynamically, the decision to add an action or not must be fast. A REST API cannot be called to add an action.
 
 # Other actions
-These actions are supported outside of the view:
-- A new Codewind project can be created using **File**>**New**>**Codewind Project**. A connection page is added to the beginning of the wizard if more than one connection is available to choose from.
-- An existing project can be added by right-clicking the project and selecting **Codewind**>**Add Project**. Again, a connection page is added to the beginning of the wizard if needed.
-- Concerning top level actions:
-  - In the Explorer view, the user can't create a project unless there is a connection from which to access the action. Top level actions are available even when there is no connection, so by default they will install a local instance of Codewind if there are no connections. The user is prompted before this happens.
-  - Also in the Explorer view, actions are disabled if the connection is not active. For top level actions, if the connection selected for the project is not started (in a local instance) or not connected (in a remote instance), it starts or connects automatically before displaying the next page of the wizard.
+These actions are supported outside of the Codewind view:
+- A new Codewind project can be created using **File**>**New**>**Codewind Project**. A connection page **STILL** needs to be added to the beginning of the wizard if more than one connection is available to choose from. See
+[Issue 2904](https://github.com/eclipse/codewind/issues/2904)
 
 # Welcome page
 - The welcome page assists new users in getting started with Codewind for Eclipse by guiding them through the steps to get their first project running on local or remote.
