@@ -118,9 +118,10 @@ These actions are supported outside of the Codewind view:
 - **Reminder:** For all IntelliJ dialogs and wizards, do not make any changes until the user finishes the dialog or wizard.
 
 # Development
-- Use IntelliJ logging support.
+- To set up development environment, see
+- Use IntelliJ logging support. Turn on 
 - See `dev/src/main/java/org.eclipse.codewind.intellij/core/Logger.java`
-- See [Issue 2754 - Improve Logging Support](https://github.com/eclipse/codewind/issues/2754)
+- See [Issue 2819](https://github.com/eclipse/codewind/issues/2819) and [Issue 2754 - Improve Logging Support](https://github.com/eclipse/codewind/issues/2754)
 
 # Accessibility
 - Standalone labels are not accessible. If the label is short, use a group with a title. Otherwise, use read only text. For read only text, fix the background, or it won't look good in dark mode or on a Mac. See the `IDEUtil.normalizeBackground` utility.
