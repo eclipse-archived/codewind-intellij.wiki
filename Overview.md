@@ -49,26 +49,20 @@ These actions are supported outside of the Codewind view:
 [Issue 2904](https://github.com/eclipse/codewind/issues/2904)
 
 # Welcome page
-- The welcome page assists new users in getting started with Codewind for Eclipse by guiding them through the steps to get their first project running on local or remote.
-- The page also has links to documentation and other useful plug-ins.
-- The welcome page is displayed as the first link in the Eclipse welcome page after you install Codewind and restart Eclipse. Eclipse automatically handles the display by detecting any new extensions to the intro extension point.
-- The page is also available as an action on the root Codewind element in the Explorer view.
-- The page is implemented as an editor, `WelcomePageEditorPart`.
-- The link action for the main Eclipse welcome page is `GetStartedAction`.
+- There is no welcome page at this time.
 
-# Project Overview page
-- The Codewind Explorer view has limited space. The Project Overview page is provided so users can see all of the relevant information about your project.
-- This page is opened automatically when a project is created or added.
-- There is also an action on the project to open the overview page.
-- It was decided not to provide actions in multiple places so users can't make changes to a project from the overview page, only from the Codewind Explorer view using the menus.
+# Project Overview Tool Window View
+- The Codewind view has limited space. The Project Overview page is provided so users can see all of the relevant information about your project.
+- This page is NOT opened automatically when a project is created or added, unlike for Eclipse and VS Code.
+- There is also an action on the project to open the Project Overview.
+- It was decided not to provide actions in multiple places so users can't make changes to a project from the overview page, only from the Codewind view using the menus.
 - Project Overview pages are closed automatically when a project is removed from Codewind.
-- The overview page is implemented as an editor, `ApplicationOverviewEditorPart`.
+- The overview page is implemented as a Tool Window and a Form, `AppOverviewFrame`.  See also the task `OpenAppOverviewTask` which launches the view.
 
 # Updating the UI
 - When changes are received through socket events from Codewind, the UI is updated by calling the `UpdateHandler` and passing in the changed item, such as root, connection, or project. If the changed item is known, it is best to pass it in otherwise everything will get updated.
-- The `UpdateHandler` manages updating the explorer view directly.
 - Listeners can be added to the UpdateHandler for anything else that needs to be notified of updates (project overview pages, welcome page).
-- All elements in the Codewind Explorer view have a Refresh action that users can use if anything gets out of sync.
+- All elements in the Codewind view have a Refresh action that users can use if anything gets out of sync.
 
 # Project Logs
 - The user can display all of the logs for a project or select individual logs to display.
