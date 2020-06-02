@@ -83,30 +83,38 @@ These actions are supported outside of the Codewind view:
 # Debugging
 **Java**
 - The built-in IntelliJ Java debug support is used for Java projects.
-- See `CodewindLaunchConfigDelegate`.
+- See package: `dev/src/main/java/org.eclipse.codewind.intellij/core/launch`
+  * Only one class `CoreUiUtil` with two methods
+    * `debug` - launch the debug session - via `Attach Debugger` action, or auto-attach via restarting in debug mode
+    * `clearRunConfig` - clear the configuration (eg. when the project is deleted)
+  * IntelliJ `RunManager`
 - See package `dev/src/main/java/org.eclipse.codewind.intellij/ui/debug`
-  * CodewindConfigurationType - Our specific configuration type.  Shows up as a separate node in the run/debug launch configuration view
-  * CodewindDebugConfiguration - debug configuration. Resembles Eclipse's debug configuration.  Has an associated editor so that you can modify the debug port number
-  * CodewindDebugSettingsEditor - the editor. Instead creating our own customized widgets, we use the built-in editor, but we remove the widgets which allow users to change the JVM (which doesn't apply to Codewind)/ 
+  * `CodewindConfigurationType` - Our specific configuration type.  Shows up as a separate node in the run/debug launch configuration view
+  * `CodewindDebugConfiguration` - debug configuration. Resembles Eclipse's debug configuration.  Has an associated editor so that you can modify the debug port number
+  * `CodewindDebugSettingsEditor` - the editor panel that you see when you select `Run->Edit Configurations...` and select the Codewind Debug instance. Instead of creating our own customized widgets, we extend the built-in editor, but we hide the widgets that allow users to change the JVM (which doesn't apply to Codewind)
+- Do not have both Codewind for Eclipse and IntelliJ IDEs up.  Eclipse attaches to the debug process. IntelliJ debug attach will fail.
+
 **Node.js**
 - N/A for now
+
 **Remote**
-- TBD - See [Remote Debug Support](https://github.com/eclipse/codewind/issues/2821)
+- TBD - See [Issue 2821 - Remote Debug Support](https://github.com/eclipse/codewind/issues/2821)
 
 # Preferences
-A single preference page is available for Codewind. The page features some generic preferences:
-- Timeouts for installing, uninstalling, starting, and stopping local Codewind.
-- Enabling and disabling the support features.
-  - When enabled, actions for support features, such as setting the PFE log level, are added to the appropriate menus in the Codewind Explorer view.
-- Chrome-based browser to use for Node.js debugging.
+- Currently no dedicated preference page (single tree node) available for Codewind.
+  * Therefore, there are no timeouts for installing, uninstalling, starting, and stopping local Codewind.
+- Currently no dedicated preference for enabling and disabling the support features (like in Eclipse).
+  - PFE log level TODO - See [Issue 2820](https://github.com/eclipse/codewind/issues/2820)
+- However, there is a contribution to the `Appearance & Behavior->Notifications` preference page to turn off Log File change update notifications.  (The popup notification over the Log Files tab can be annoying).
 
 # Other UI components
-- Drag and drop a project from one connection to another.
+- No Drag and drop a project from one connection to another at this time
 - Double-click actions on elements in the Explorer view to install or start local Codewind, connect a disconnected remote connection, or open an application in the browser.
 **Dialogs and wizards**
 - Dialogs and wizards are included for managing template sources, managing image registries, and more.
-- Context sensitive help provides a link to the main Codewind documentation. All dialogs and wizards should use it: `PlatformUI.getWorkbench().getHelpSystem().setHelp(parent, CodewindUIPlugin.MAIN_CONTEXTID);`
-- **Reminder:** For all Eclipse dialogs and wizards, do not make any changes until the user finishes the dialog or wizard.
+  * Note any new 'simple' dialogs (not wizard dialogs) that require the basic OK and Cancel buttons, and a help button should extend `AbstractCodewindDialogWrapper`.  See [Issue 2996](https://github.com/eclipse/codewind/issues/2996) for more details.
+- No context sensitive help (like Eclipse) at this time
+- **Reminder:** For all IntelliJ dialogs and wizards, do not make any changes until the user finishes the dialog or wizard.
 
 # Development
 - Use the usual Eclipse logging. Only **info** and **error** are currently available.
