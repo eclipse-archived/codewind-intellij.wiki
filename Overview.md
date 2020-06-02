@@ -48,7 +48,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 * **RemoteConnection** represents a remote connection and handles authorization.
 * **CodewindApplication** represents a project in Codewind.
 * **CodewindIntellijApplication** contains IntelliJ specific function, such as launching a debug session.
-* **RemoteEclipseApplication** contains IntelliJ specific function that is modified as needed for remote applications.
+* **RemoteIntellijApplication** contains IntelliJ specific function that is modified as needed for remote applications.
 
 # Codewind Tool Window
 The main component of the UI is the Codewind
