@@ -1,10 +1,11 @@
 A technical overview of the Codewind IntelliJ IDE Plug-ins
 
 # Gradle project
-* UI and Source in one gradle project
+* UI and Core in one gradle project, but two source folders
   * org.eclipse.codewind.intellij
     * `dev/src/main/java/org.eclipse.codewind.intellij/core`
     * `dev/src/main/java/org.eclipse.codewind.intellij/ui`
+      * exception - `dev/src/main/java/org.eclipse.codewind.intellij/core/launch` has a bit of UI in it 
 * Filewatcher plug-in dependency:
   * As a runtime library dependency in the lib folder:
     `dev/src/main/java/org.eclipse.codewind.intellij/lib`
@@ -12,7 +13,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
   * No tests yet
 
 # Interaction with Codewind
-* **Many classes are based on the Codewind for Eclipse plugin classes.**
+## **Many classes are based on the Codewind for Eclipse plugin classes.**
 
 * These classes interact with Codewind:
   * **CodewindConnection:** This class calls the REST APIs. This class is shrinking as more `cwctl` calls are used instead.
@@ -20,25 +21,24 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
   * Various CLI utility classes, including **CLIUtil**, **InstallUtil**, **ConnectionUtil**, **ProjectUtil**, and more, invoke the `cwctl` commands.
 
 # Codewind objects
-* **CodewindManager** is the root object that appears in the view. It also keeps track of the installation status of local Codewind.
-* **CodewindConnectionManager** keeps track of all of the connections to Codewind instances. It also takes care of restoring connections when Eclipse starts up.
+* **CodewindManager** It keeps track of the installation status of local Codewind.
+* **ConnectionManager** keeps track of all of the connections to Codewind instances. It also takes care of restoring connections when IntelliJ starts up. (Note in Eclipse, the class is CodewindConnectionManager)
 * **CodewindConnection** represents a connection to a Codewind instance. It keeps track of the applications associated with the connection. It also makes REST API calls.
 * **LocalConnection** represents a local connection.
 * **RemoteConnection** represents a remote connection and handles authorization.
 * **CodewindApplication** represents a project in Codewind.
-* **CodewindEclipseApplication** contains Eclipse specific function, such as launching a debug session.
-* **RemoteEclipseApplication** contains Eclipse specific function that is modified as needed for remote applications, such as setting up a port forward before launching a debug session.
+* **CodewindIntellijApplication** contains IntelliJ specific function, such as launching a debug session.
+* **RemoteEclipseApplication** contains IntelliJ specific function that is modified as needed for remote applications.
 
-# Codewind Explorer view
-The main component of the UI is the Codewind Explorer view.
+# Codewind Tool Window
+The main component of the UI is the Codewind
 - This view displays the connections and projects along with their current status.
-- All of the actions are available from this view for the root (open the welcome page, create a new connection, etc.), the connections (create project, manage template sources, etc.), and the projects (open the monitors, build, etc.).
-- See the **CodewindExplorerView**, **CodewindNavigatorContentProvider**, and **CodewindNavigatorLabelProvider** classes.
+- All of the actions are available from this view for the root (create a new connection, etc.), the connections (create project, manage template sources, etc.), and the projects (open the monitors, build, etc.).
+- See the **CodewindToolWindow**, **CodewindTreeNodeCellRenderer**, and **CodewindTreeModel** classes.
 
 # View actions
-- All actions are added to the view dynamically using action providers.
-- Each object type in the view has its own action provider, such as **LocalConnectionActionProvider** and  **CodewindApplicationActionProvider**.
-- In general, if an action is not supported for a particular object, it is not shown. For example, the Restart in Debug Mode action is not shown for Go projects.
+- All `AnAction` actions are added to the view dynamically via a mouse listener on the Tree.  See **CodewindToolWindow**.
+- Actions can be greyed out by implementing the `update` method in the AnAction
 - If an action is supported for a particular object, but it is not currently available, it is greyed out 
 and disabled. For example, the Attach Debugger action is disabled if a debugger is already attached.
 - **Important:** Because the actions are added dynamically, the decision to add an action or not must be fast. A REST API cannot be called to add an action.
