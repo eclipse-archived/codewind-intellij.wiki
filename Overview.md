@@ -13,7 +13,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 * Like Eclipse, there is a plugin.xml where you can add extensions and dependencies.
   * `dev/src/main/resources/META-INF/plugin.xml`
   * See [Plugin Dependency Compatibility](https://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html)
-* Test plug-in:
+* Tests:
   * No tests yet
 
 # Core classes
