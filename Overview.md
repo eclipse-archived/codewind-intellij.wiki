@@ -117,11 +117,9 @@ These actions are supported outside of the Codewind view:
 - **Reminder:** For all IntelliJ dialogs and wizards, do not make any changes until the user finishes the dialog or wizard.
 
 # Development
-- Use the usual Eclipse logging. Only **info** and **error** are currently available.
-- Use the utility to download the latest `cwctl` and `appsody` executables:
-  1. Expand the `org.eclipse.codewind.core` plug-in.
-  2. Right-click `updateBinaries.launch`.
-  3. Select **Run As**>**updateBinaries**.
+- Use IntelliJ logging support.
+- See `dev/src/main/java/org.eclipse.codewind.intellij/core/Logger.java`
+- See [Issue 2754 - Improve Logging Support](https://github.com/eclipse/codewind/issues/2754)
 
 # Accessibility
 - Standalone labels are not accessible. If the label is short, use a group with a title. Otherwise, use read only text. For read only text, fix the background, or it won't look good in dark mode or on a Mac. See the `IDEUtil.normalizeBackground` utility.
