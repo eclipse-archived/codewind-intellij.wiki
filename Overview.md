@@ -118,12 +118,11 @@ These actions are supported outside of the Codewind view:
 - **Reminder:** For all IntelliJ dialogs and wizards, do not make any changes until the user finishes the dialog or wizard.
 
 # Development
-- To set up development environment, see
-- Use IntelliJ logging support. Turn on 
-- See `dev/src/main/java/org.eclipse.codewind.intellij/core/Logger.java`
-- See [Issue 2819](https://github.com/eclipse/codewind/issues/2819) and [Issue 2754 - Improve Logging Support](https://github.com/eclipse/codewind/issues/2754)
+- To set up development environment, see [README.md](https://github.com/eclipse/codewind-intellij/blob/master/README.md)
+- Use IntelliJ logging support. See `dev/src/main/java/org.eclipse.codewind.intellij/core/Logger.java`
+  * To enable debug level tracing, go to `Help->Debug Log Settings...`
+  * See [Issue 2819](https://github.com/eclipse/codewind/issues/2819) and [Issue 2754 - Improve Logging Support](https://github.com/eclipse/codewind/issues/2754) for trace information and additional changes needed.
+- For location of IntelliJ logs, on Mac, go to `Help->Show Log in Finder`.  Similar action on Windows (Explorer).
 
 # Accessibility
-- Standalone labels are not accessible. If the label is short, use a group with a title. Otherwise, use read only text. For read only text, fix the background, or it won't look good in dark mode or on a Mac. See the `IDEUtil.normalizeBackground` utility.
-- For editors, the `normalizeBackground` does not work. Add a paint listener to the control. `IDEUtil.paintBackgroundToMatch` is the relevant utility.
-- Controls inside of tables are not accessible.
+- Additional accessibility testing needed: https://github.com/eclipse/codewind/issues/3063
