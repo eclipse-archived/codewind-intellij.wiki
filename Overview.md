@@ -114,6 +114,7 @@ These actions are supported outside of the Codewind view:
 - Dialogs and wizards are included for managing template sources, managing image registries, and more.
   * Note any new 'simple' dialogs (not wizard dialogs) that require the basic OK and Cancel buttons, and a help button should extend `AbstractCodewindDialogWrapper`.  See [Issue 2996](https://github.com/eclipse/codewind/issues/2996) for more details.
 - No context sensitive help (like Eclipse) at this time
+- Tooltips should be added
 - **Reminder:** For all IntelliJ dialogs and wizards, do not make any changes until the user finishes the dialog or wizard.
 
 # Development
