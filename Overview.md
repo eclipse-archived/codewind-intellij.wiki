@@ -47,7 +47,7 @@ and disabled. For example, the Attach Debugger action is disabled if a debugger 
 
 # Other actions
 These actions are supported outside of the Codewind view:
-- A new Codewind project can be created using **File**>**New**>**Codewind Project**. A connection page **STILL** needs to be added to the beginning of the wizard if more than one connection is available to choose from. See
+- A new Codewind project can be created using **File**>**New**>**Codewind Project**. A connection page **still** needs to be added to the beginning of the wizard if more than one connection is available to choose from. See
 [Issue 2904](https://github.com/eclipse/codewind/issues/2904)
 
 # Welcome page
@@ -66,13 +66,14 @@ These actions are supported outside of the Codewind view:
 - Listeners can be added to the UpdateHandler for anything else that needs to be notified of updates (project overview pages, welcome page).
 - All elements in the Codewind view have a Refresh action that users can use if anything gets out of sync.
 
-# Project Logs
-- The user can display all of the logs for a project or select individual logs to display.
-- All logs appear in the Console view, where the user can switch between them using the Display Selected Console toolbar menu.
-- There is also a toolbar icon to enable/disable show on update for a console.
-- The `CodewindEclipseApplication` keeps track of open consoles for the project.
+# Project Logs - Log Files Tool Window
+- The user can display all of the logs for a project.  Currently you cannot select individual logs to display. It is Show All or Hide All.
+- All logs appear in the Log Files tool window/view, where the user can switch between them using the combo box menus
+- There is a button toolbar where you can wrap the text, scroll to the bottom, print the file, clear the view, select help, and close the view
 - The main class is `SocketConsole`. `SocketConsole` has an update method that is called when a log update event is received on the socket.
+- When the Log File view is opened but not selected, and if a log file changed, then the user will get a notification message. See `LogsViewNotifier`
 - Consoles for a project are removed automatically if the project is removed from Codewind.
+- IntelliJ's `ToolWindowManager` gives you a list of opened logs for a project.
 
 # Debugging
 **Java**
