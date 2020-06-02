@@ -5,7 +5,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
   * org.eclipse.codewind.intellij
     * `dev/src/main/java/org.eclipse.codewind.intellij/core`
     * `dev/src/main/java/org.eclipse.codewind.intellij/ui`
-      * exception - `dev/src/main/java/org.eclipse.codewind.intellij/core/launch` has a bit of UI in it 
+    * exception to the norm - `dev/src/main/java/org.eclipse.codewind.intellij/core/launch` has a bit of UI in it 
 * Filewatcher plug-in dependency:
   * As a runtime library dependency in the lib folder:
     `dev/src/main/java/org.eclipse.codewind.intellij/lib`
