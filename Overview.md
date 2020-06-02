@@ -20,6 +20,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 - IntelliJ resembles more of Eclipse
 - Similar concepts but implementation is different
   * Wizards (Each page is a Step versus a WizardPage)
+    * New Project Wizard
   * Dialogs
   * Views ( ToolWindows versus Views)
   * Properties ( Implement a ToolWindow versus Eclipse Properties View
