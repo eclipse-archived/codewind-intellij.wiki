@@ -13,7 +13,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
   * No tests yet
 
 # Core classes
-## The following classes are based on the classes from the [Codewind for Eclipse](https://github.com/eclipse/codewind-eclipse) plugin.
+### The following classes are based on the classes from the [Codewind for Eclipse](https://github.com/eclipse/codewind-eclipse) plugin.
 
 ### Interaction with Codewind
 
@@ -24,7 +24,7 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 
 ### Codewind objects
 * **CodewindManager** It keeps track of the installation status of local Codewind.
-* **ConnectionManager** keeps track of all of the connections to Codewind instances. It also takes care of restoring connections when IntelliJ starts up. (Note in Eclipse, the class is CodewindConnectionManager)
+* **ConnectionManager** keeps track of all of the connections to Codewind instances. It also takes care of restoring connections when IntelliJ starts up. (**Note** in Eclipse, the class is `CodewindConnectionManager`)
 * **CodewindConnection** represents a connection to a Codewind instance. It keeps track of the applications associated with the connection. It also makes REST API calls.
 * **LocalConnection** represents a local connection.
 * **RemoteConnection** represents a remote connection and handles authorization.
