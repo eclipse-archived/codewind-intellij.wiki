@@ -11,21 +11,9 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 * Test plug-in:
   * No tests yet
 
-Many classes are based on the Codewind for Eclipse plugin classes.
-
-* Two main plug-ins:
-  * `org.eclipse.codewind.core`
-  * `org.eclipse.codewind.ui`
-* Filewatcher plug-ins:
-  * `org.eclipse.codewind.filewatchers.*`
-* Test plug-in:
-  * `org.eclipse.codewind.test`
-
-# Features
-* The top level feature is `org.eclipse.codewind`.
-  * The top level feature should not directly include the plug-ins, so it is built on `org.eclipse.codewind.base`.
-
 # Interaction with Codewind
+* **Many classes are based on the Codewind for Eclipse plugin classes.**
+
 * These classes interact with Codewind:
   * **CodewindConnection:** This class calls the REST APIs. This class is shrinking as more `cwctl` calls are used instead.
   * **CodewindSocket:** This class receives events from Codewind.
