@@ -12,15 +12,17 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 * Test plug-in:
   * No tests yet
 
-# Interaction with Codewind
-## **Many classes are based on the Codewind for Eclipse plugin classes.**
+# Core classes
+## The following classes are based on the classes from the [Codewind for Eclipse](https://github.com/eclipse/codewind-eclipse) plugin.
+
+### Interaction with Codewind
 
 * These classes interact with Codewind:
   * **CodewindConnection:** This class calls the REST APIs. This class is shrinking as more `cwctl` calls are used instead.
   * **CodewindSocket:** This class receives events from Codewind.
   * Various CLI utility classes, including **CLIUtil**, **InstallUtil**, **ConnectionUtil**, **ProjectUtil**, and more, invoke the `cwctl` commands.
 
-# Codewind objects
+### Codewind objects
 * **CodewindManager** It keeps track of the installation status of local Codewind.
 * **ConnectionManager** keeps track of all of the connections to Codewind instances. It also takes care of restoring connections when IntelliJ starts up. (Note in Eclipse, the class is CodewindConnectionManager)
 * **CodewindConnection** represents a connection to a Codewind instance. It keeps track of the applications associated with the connection. It also makes REST API calls.
@@ -60,7 +62,7 @@ These actions are supported outside of the Codewind view:
 - The overview page is implemented as a Tool Window and a Form, `AppOverviewFrame`.  See also the task `OpenAppOverviewTask` which launches the view.
 
 # Updating the UI
-- When changes are received through socket events from Codewind, the UI is updated by calling the `UpdateHandler` and passing in the changed item, such as root, connection, or project. If the changed item is known, it is best to pass it in otherwise everything will get updated.
+- When changes are received through socket events from Codewind, the UI is updated by calling the `UpdateHandler` and passing in the changed item, such as root, connection, or project. If the changed item is known, it is best to pass it in otherwise everything will get updated.  This `UpdateHandler` mirrors the version from Codewind for Eclipse.
 - Listeners can be added to the UpdateHandler for anything else that needs to be notified of updates (project overview pages, welcome page).
 - All elements in the Codewind view have a Refresh action that users can use if anything gets out of sync.
 
