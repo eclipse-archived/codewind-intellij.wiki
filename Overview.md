@@ -16,6 +16,19 @@ A technical overview of the Codewind IntelliJ IDE Plug-ins
 * Tests:
   * No tests yet
 
+# IntelliJ versus Eclipse versus VS Code
+- IntelliJ resembles more of Eclipse
+- Similar concepts but implementation is different
+  * Wizards (Each page is a Step versus a WizardPage)
+  * Dialogs
+  * Views ( ToolWindows versus Views)
+  * Properties ( Implement a ToolWindow versus Eclipse Properties View
+  * Debug (Launch configurations similar)
+  * Preference Pages
+- Differences
+  * Main fundamental difference is that only one project can be opened in one window (although some implementations do support it, but not in the community edition).  Eclipse shows multiple projects.
+- Swing versus SWT
+
 # Core classes
 ### The following classes are based on the classes from the [Codewind for Eclipse](https://github.com/eclipse/codewind-eclipse) plugin.
 
