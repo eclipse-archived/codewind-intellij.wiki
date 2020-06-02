@@ -62,6 +62,9 @@ The main component of the UI is the Codewind
 - If an action is supported for a particular object, but it is not currently available, it is greyed out 
 and disabled. For example, the Attach Debugger action is disabled if a debugger is already attached.
 - **Important:** Because the actions are added dynamically, the decision to add an action or not must be fast. A REST API cannot be called to add an action.
+- Our custom Abstract classes to extend
+  * AbstractApplicationAction - base class for any action whose context is an application
+  * AbstractProjectDependentAction - an application-based action that when run, requires the project to be opened in a new window
 
 # Other actions
 These actions are supported outside of the Codewind view:
